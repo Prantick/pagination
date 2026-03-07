@@ -55,6 +55,13 @@ function App() {
     setTotalPage(totalPages)
   }, [limit, total])
 
+  //Here im just reseting the reference as we have to build an obj,This works ..
+  useEffect(() => {
+    setReference({})
+    setCurrentPage(1)
+
+  }, [limit])
+
   const handlePreviousClick = () => {
     setCurrentPage((prev) => prev - 1);
   }
