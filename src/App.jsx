@@ -78,6 +78,11 @@ function App() {
     setLimit(event.target.value);
   }
 
+  useEffect(() => {
+  setReference({});
+  setCurrentPage(1);
+  }, [limit])
+
   return (
     <>
       <div>Products</div>
