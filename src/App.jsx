@@ -11,10 +11,8 @@ function App() {
   const [totalPage, setTotalPage] = useState(0);
   const [limit, setLimit] = useState(5);
   const [total, setTotal] = useState(0);
-  // const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // setLoading(true);
 
     if (reference[currentPage]) {
       setData(reference[currentPage])
@@ -33,7 +31,7 @@ function App() {
       }).catch((error) => {
         console.log(error);
       }).finally(() => {
-        // setLoading(false)
+        //
       })
     }
 
@@ -78,11 +76,15 @@ function App() {
     setLimit(event.target.value);
   }
 
+  useEffect(() => {
+  setReference({});
+  setCurrentPage(1);
+}, [limit])
+
   return (
     <>
       <div>Products</div>
       <ul>
-        {/* {loading && <>Loading.....</>} */}
         {data.length > 0 && data.map((data) => {
           const product = ProductModel(data);
           return <li key={product.id}>{product.brand}</li>
@@ -97,7 +99,7 @@ function App() {
         </select>
         <button type="button" disabled={currentPage <= 1} onClick={handlePreviousClick}> Previous</button>
         {paginationButtons()}
-        <button type="button" disabled={currentPage === parseInt(total / limit)} onClick={handleNextClick} > Next</button>
+        <button type="button" disabled={currentPage === totalPage} onClick={handleNextClick}> Next</button>
       </section>
     </>
   )
@@ -106,3 +108,25 @@ function App() {
 
 
 export default App
+
+// import React, { useState } from 'react'
+
+// const App = () => {
+
+//   const [data, setData] = useState([]);
+//   const [page, setPage] = useState(1);
+//   const [pageLimit, setPageLimit] = useState(5);
+//   const [totalPage, setTotalPage] = useState(0);
+
+  
+
+
+
+//   return (
+//     <div>
+//       <h1>Pegination</h1>
+//     </div>
+//   )
+// }
+
+// export default App
