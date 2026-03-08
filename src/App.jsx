@@ -38,8 +38,10 @@ function App() {
     }
 
   }, [currentPage, limit, reference])
-
-
+     useEffect(() => {
+      setReference({});
+      setCurrentPage (1);
+     }, [limit])
   useEffect(() => {
     setReference((prev) => {
       if (!prev[currentPage]) {
@@ -97,7 +99,7 @@ function App() {
         </select>
         <button type="button" disabled={currentPage <= 1} onClick={handlePreviousClick}> Previous</button>
         {paginationButtons()}
-        <button type="button" disabled={currentPage === parseInt(total / limit)} onClick={handleNextClick} > Next</button>
+        <button type="button" disabled={currentPage === totalPage} onClick={handleNextClick} > Next</button>
       </section>
     </>
   )
